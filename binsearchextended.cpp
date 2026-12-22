@@ -6,23 +6,23 @@ size_t* interSearch(int* a, size_t size, int left, int right) {
 
 	bool flag = true;
 	size_t mid;
-	size_t low = 0, high = size - 1;
-	while (low <= high) {
+	size_t low = 0, high = size;
+	while (low < high) {
 		mid = (low + high) / 2;
 		if (a[mid] >= left && a[mid] <= right) {
 			flag = false;
 			break;
 		};
 		if (a[mid] < left) low = mid + 1;
-		else high = mid - 1;
+		else high = mid;
 	}
 
 	if (flag) return NULL;
 
 	size_t small = mid, big = mid;
 
-	while (a[small - 1] >= left) small--;
-	while (a[big + 1] <= right) big++;
+	while (small > 0 && a[small - 1] >= left) small--;
+	while (big + 1 < size && a[big + 1] <= right) big++;
 
 	size_t k = big - small + 1;
 
@@ -58,10 +58,11 @@ int main() {
 
 	if (result == NULL) {
 		std::cout << "Err" << std::endl;
+		delete[] arr;
 		return -3;
 	}
 
-	std::cout << "Time required: " << difftime(start, end) << std::endl;
+	std::cout << "Time required: " << difftime(end, start) << std::endl;
 
 	std::cout << "Indexes:";
 	for (size_t i = 1; i < result[0] + 1; ++i) std::cout << " " << result[i];

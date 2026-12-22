@@ -30,7 +30,7 @@ DWORD WINAPI ThreadFunction_2()
 {
 	while (1)
 	{
-		fprintf(stdout, "\nHello, pidor\n");
+		fprintf(stdout, "\nHello\n");
 		Sleep(2000);
 	}
 

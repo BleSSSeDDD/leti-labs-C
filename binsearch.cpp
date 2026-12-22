@@ -3,21 +3,20 @@
 
 int binarySearch(int* a, size_t size, int x) {
 
-    if (a == NULL) return NULL;
-    if (size < 0) return NULL;
+    if (a == NULL || size == 0) return -1;
 
-    size_t high = size - 1;
+    size_t high = size;
     size_t low = 0;
     size_t mid;
 
-    while (high >= low) {
+    while (high > low) {
         mid = (low + high) / 2;
         if (x == a[mid]) return mid;
         if (x > a[mid]) low = mid + 1;
-        else high = mid - 1;
+        else high = mid;
     }
 
-    return NULL;
+    return -1;
 }
 
 
@@ -44,12 +43,12 @@ int main() {
     std::cin >> x;
 
     time_t start = time(0);
-    size_t index = binarySearch(arr, size, x);
+    int index = binarySearch(arr, size, x);
     time_t end = time(0);
 
     std::cout << "Time required: " << end - start << std::endl;
 
-    if (index == NULL) std::cout << "No such element" << std::endl;
+    if (index == -1) std::cout << "No such element" << std::endl;
     else std::cout << "Index: " << index << std::endl;
 
     delete[] arr;
